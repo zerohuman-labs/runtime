@@ -1,0 +1,46 @@
+kind: tool
+name: ticketing_api
+version: 0.1.0
+description: Ticketing system API for managing support tickets — fetch, update, assign, and reply.
+transport: http
+base_url: ${TICKETING_BASE_URL}
+auth:
+  scheme: api_key
+  token_source: secret_store
+  header: X-API-Key
+permissions:
+  network:
+    allowed_domains:
+      - tickets.example.com
+  data:
+    default_classification: internal
+approval:
+  required: false
+interface:
+  input_schema:
+    type: object
+    properties:
+      operation:
+        type: string
+        enum:
+          - get_ticket
+          - list_tickets
+          - update_ticket
+          - assign_ticket
+          - add_note
+          - send_reply
+      payload:
+        type: object
+    required:
+      - operation
+  output_schema:
+    type: object
+    properties:
+      ok:
+        type: boolean
+      result:
+        type: object
+      error:
+        type: string
+    required:
+      - ok

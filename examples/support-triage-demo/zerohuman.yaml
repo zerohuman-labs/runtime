@@ -1,0 +1,45 @@
+name: Support Triage Team
+slug: support-triage-demo
+version: 0.1.0
+description: Demo package showcasing multi-agent triage with handoffs, tools, skills, policies, and full protocol compliance.
+package_type: pack
+objects:
+  - type: tool
+    id: ticketing-api
+    path: tools/ticketing-api
+  - type: skill
+    id: triage-routing
+    path: skills/triage-routing
+  - type: capability
+    id: support-triage
+    path: capabilities/support-triage
+  - type: profile
+    id: triage-controller
+    path: profiles/triage-controller
+  - type: policy
+    id: support-policy
+    path: policies/support-policy
+compatibility:
+  agents:
+    - claude-code
+    - github-copilot
+    - cursor
+    - codex
+    - opencode
+source:
+  repo: https://github.com/zerohuman-labs/runtime
+license: MIT
+
+protocol: zerohuman
+protocol_version: 0.1.0
+indexing:
+  discoverable: true
+  tags:
+    - support
+    - triage
+    - ticketing
+    - demo
+trust:
+  publisher: community
+  signatures:
+    required: false

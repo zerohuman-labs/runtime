@@ -1,0 +1,14 @@
+kind: capability
+name: support_triage
+version: 0.1.0
+description: Triage incoming support tickets, classify by category and urgency, and route to specialists.
+tools:
+  - ref: tools/ticketing-api/tool.yaml
+skills:
+  - ref: skills/triage-routing/SKILL.md
+policies:
+  - ref: policies/support-policy/policy.yaml
+artefacts:
+  emits:
+    - type: triage_decision
+    - type: routing_summary

@@ -1,0 +1,34 @@
+kind: policy
+name: support_controls
+version: 0.1.0
+data_sensitivity:
+  classifications:
+    internal:
+      redaction: not_required
+      retention_days: 90
+    pii:
+      redaction: required
+      retention_days: 30
+tool_controls:
+  default_needs_approval: false
+  allow:
+    - tool: ticketing_api
+      operations:
+        - get_ticket
+        - list_tickets
+        - update_ticket
+        - assign_ticket
+        - add_note
+  deny:
+    - tool: ticketing_api
+      operations:
+        - send_reply
+      unless:
+        human_gate: true
+network_policy:
+  deny_by_default: true
+  allow_domains:
+    - tickets.example.com
+observability:
+  tracing: enabled
+  log_tool_io: redacted
