@@ -77,6 +77,11 @@ export const ToolDefinitionSchema = z.object({
   auth: ToolAuthSchema.optional(),
   permissions: ToolPermissionsSchema.optional(),
   approval: z.object({ required: z.boolean() }).optional(),
+  implementation: z.object({
+    language: z.string(),
+    entrypoint: z.string(),
+    function: z.string().optional(),
+  }).optional(),
   interface: ToolInterfaceSchema.optional(),
 });
 
